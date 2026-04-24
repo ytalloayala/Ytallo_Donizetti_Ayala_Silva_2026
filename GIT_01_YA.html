@@ -1,0 +1,104 @@
+<html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <title>Superagente YA_QRCODE</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #111; color: white; text-align:center; }
+    textarea { width: 80%; background: #222; color: #0f0; border: 2px solid #0f0; border-radius: 8px; padding: 10px; margin-top: 20px; }
+    button { margin: 10px; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    #executar { background-color: orange; color: white; }
+    #publicar { background-color: royalblue; color: white; }
+    #salvar { background-color: green; color: white; }
+    #saida canvas { margin: 10px; border: 2px solid gold; border-radius: 8px; }
+    #webview { border: 2px solid #0f0; border-radius: 8px; margin: 20px auto; width: 80%; background: #222; padding: 10px; }
+    iframe { width: 100%; height: 400px; border: none; }
+  </style>
+</head>
+<body>
+  <h1>Superagente YA_QRCODE</h1>
+  <!-- Aqui voc? coloca a imagem do YA Agent -->
+  <img src="YA_AGENT_IMAGE.png" alt="YA Agent" style="width:300px; border:3px solid gold; border-radius:10px; margin:20px;">
+
+  <textarea id="comando" rows="4" placeholder="Digite seu comando..."></textarea><br>
+  <button id="executar" onclick="executar()">Executar</button>
+  <button id="publicar" onclick="publicar()">Publicar P?gina</button>
+  <button id="salvar" onclick="salvar()">Salvar Estado</button>
+  <input type="file" id="uploadImg" accept="image/*" onchange="carregarImagem(event)">
+  <input type="file" id="uploadFile" accept="*/*" onchange="carregarArquivo(event)">
+  <input type="file" id="uploadVideo" accept="video/*" onchange="carregarVideo(event)">
+  <div id="saida"><canvas height="116" width="116" style="height: 116px; width: 116px;"></canvas><img src="blob:null/22c5953e-359c-404b-9a00-c9bf65acfafa" alt="YA_APLICATIVOPESSOAL.png"><img src="blob:null/01671c90-4afe-4e65-b04d-06f6dd66c822" alt="YA_COPILOY_SUPERAGENTE.png"><img src="blob:null/be973a24-44d5-4a85-8465-eed25e8e61d8" alt="YA_GOL_QR.png"><img src="blob:null/3d19ca54-5606-40af-a52c-5112018ac5b7" alt="YA_OFICIAL_REAL.png"><img src="blob:null/306fb1ab-9abf-4da4-80a1-e68b205bd43a" alt="ya_panda_pqrcode.png"><img src="blob:null/305a4913-e7f2-411b-9be3-c48dd88ad3ef" alt="YA_PIRAMIDE_AZUL.png"><img src="blob:null/907dc534-afcb-41d2-8ae7-84b475577dd7" alt="YA_PIRAMIDE_CINZA.png"><img src="blob:null/3cafa336-31e5-4ba7-9a42-ad26a0d29479" alt="YA_PIRAMIDE_ROSA.png"><img src="blob:null/e2ed6461-edf8-4d31-b3eb-b52604315bc3" alt="YA_PROGRAMA_BITCOIN.png"><img src="blob:null/a0efa302-43ac-4403-83f5-1d8aa3d1afb7" alt="YA_PROGRAMAS_04.png"><img src="blob:null/0e3ed3f1-fafd-4e5b-8f0e-168043a4203e" alt="YA_QRCODE_AUGUSTA.png"><img src="blob:null/e7dfafb6-ba55-426e-a89e-3359f8b3ebd1" alt="YA_QRCODE_AUGUSTAA.png"><img src="blob:null/dd65808c-6a43-4207-a1a6-7735e330e59d" alt="YA_QRCODE_BEMTEVI-SAGUI.png"><img src="blob:null/200e2f93-a1b5-46aa-abce-60ef90e8bd73" alt="YA_QRCODE_CARS.png"><img src="blob:null/15f1c767-1abc-4f27-8855-ea5a1359c0a3" alt="YA_QRCODE_CAT.png"><img src="blob:null/fdb9b5f6-d384-4dcc-a68c-cea2d885b836" alt="ya_qrcode_cat_real_world.png"><img src="blob:null/34a0f89b-c066-4d55-9fe9-be6136282357" alt="YA_QRCODE_COMANDA.png"><img src="blob:null/411741b8-fdac-4756-bbcd-69a4c3339d01" alt="YA_QRCODE_DO_PRODUTOR.png"><img src="blob:null/50a41484-6265-4bc6-9bc7-ddfb54bbc181" alt="YA_QRCODE_IA.jpg"><img src="blob:null/fcc68c8f-bdee-4d19-bc06-b56b8c52b1b5" alt="YA_QRCODE_DO_PRODUTOR.png"><img src="blob:null/7421da20-c244-492c-8326-2de7173e1d0f" alt="ya_qrcode_fox_real_world.png"><img src="blob:null/7e147916-17b2-4688-a503-3f6f255dc0f3" alt="YA_QRCODE_IMAGENS.jpg"><img src="blob:null/b7942f9c-59ec-4641-b6b5-8aee420d830c" alt="YA_QRCODE_MASCOT1ONE.jpg"><img src="blob:null/93e67f38-e837-4c00-a98b-266a11cd4495" alt="YA_QRCODE_MASCOT1ONE.png"><img src="blob:null/05411875-10b5-41f4-8e4b-344f1b4f6001" alt="YA_QRCODE_MASCOTGRUPO.png"><img src="blob:null/7921055d-f6c8-463e-a9f4-586aa4b6ae23" alt="YA_QRCODE_MASCOTQR.png"><img src="blob:null/ea46467c-7cad-4ce4-8b86-cece86e5e3e2" alt="YA_QRCODE_MATRIXENCODER.png"><img src="blob:null/38a4be61-095a-4b25-94a5-236a3199a9d2" alt="YA_QRCODE_MINI.png"><img src="blob:null/ac8fe95f-0faf-4968-8006-4646cce46f2a" alt="YA_QRCODE_PENDRIVE.png"><img src="blob:null/b06bdc5c-05b4-4e01-94c1-f6bfb084fb08" alt="YA_QRCODE_PILOTYY.png"><p>?? YA_QRCODE_PYLOTI.png</p><a href="blob:null/1973a854-2775-475f-b37c-a4c5794bd0df" download="YA_QRCODE_PYLOTI.png">?? Baixar Arquivo</a><img src="blob:null/f80ac4ea-a92b-4ec1-8ad9-14d0d46b4c71" alt="ya_qrcode_rabbit_real_world.png"><img src="blob:null/3bcb79fc-44d9-47fb-9028-61e14bdb6042" alt="YA_QRCODE_RAPOSONEGRA.jpeg"><img src="blob:null/ec348669-0a67-4cc2-8f0b-c8b2535a2b64" alt="YA_QRCODE_TURTLE.png"><img src="blob:null/63229062-3e25-48a3-955d-57f49adfa056" alt="YA_QRCODE_RAPOSONEGRA.jpeg"><img src="blob:null/1b27b656-71c8-4d1a-87ff-4f08ed9ab757" alt="YA_QRCODE_SITE.jpg"><img src="blob:null/780b8b73-3510-4e29-90e1-5e275feeee29" alt="YA_QRCODE_TURTLE.png"><img src="blob:null/b1dfca2c-7d0b-40f2-876f-6000522a5968" alt="YA_SITE_AZUL.png"><img src="blob:null/900abc62-54a3-4949-9bcc-5de992e07085" alt="YA_QRCODE_SITE.jpg"><img src="blob:null/a730e56f-d0f0-42d4-aff0-ebef40f0d953" alt="YA_SITE_MARRON.png"><img src="blob:null/3322a0b5-4b80-434f-9c36-edf121d51520" alt="YA_SITE_PRETO_BRANCO.png"><img src="blob:null/f3462f23-0e29-4a60-8f87-af5617d3d804" alt="YA_SITE_VERDE.png"><img src="blob:null/7e693e2c-0365-4594-8a0f-ec01a04ea602" alt="YA_SYSTREMA_OPERACIONAL.png"><img src="blob:null/cbf36f4e-1ad2-4e9e-b70b-c63a498bd527" alt="YA_VIDEOS.png"><img src="blob:null/662ba785-3886-4d50-bff5-3b33db5d978c" alt="YA_YA_DOGG.png"><img src="blob:null/e201f517-01f0-4e2a-b491-ba4ec05fc346" alt="YA_YA_POSITIVO.png"><img src="blob:null/95123dc5-c6bc-40b0-8eed-07e35c8da810" alt="YA_YA1.png"><img src="blob:null/e8d3f208-357d-450e-9c77-65f7441690aa" alt="YA_YA2.png"><img src="blob:null/f6e931e3-46a9-41aa-9bb3-706843e8ec7c" alt="YA_YA3.png"><img src="blob:null/2d52beb0-6811-4b25-bc47-ec8bab621028" alt="YA_YA4_VERDE.png"><img src="blob:null/6e607ae8-fec2-4f2d-8929-1fccd5e575d0" alt="YA_YA5.png"><img src="blob:null/ff914209-3961-4be2-8fad-5edc2da0c5da" alt="YA_YA6.png"><img src="blob:null/e995ade9-ad06-4808-b61a-2095c4708108" alt="YA_YTALLO_AYALA_SILVA_QRCODE.png"><img src="blob:null/29687eb7-6de3-422a-82c3-2153d349e787" alt="YA_YTALLO_E_AGENTE.png"><img src="blob:null/91582424-8fb8-48ad-9f56-296759650cb4" alt="YA_YTALLOAYALA.jpg"><img src="blob:null/656f0699-df85-41f6-9a9f-cf714bde54df" alt="YA_YTALLOAYALA_AYALA1.png"><img src="blob:null/4d21f657-8f8e-4b92-89e7-d0192af8f3d1" alt="YA_YTALLOAYALA_AYALA2.png"><img src="blob:null/176dd83e-657e-414c-9cbe-b782126b8f1d" alt="YA_YTALLOAYALA_AYALA3.png"><img src="blob:null/bd7754ee-fba6-45e7-9670-564df6156b91" alt="YA_YTALLOAYALA_AYALA4.png"><img src="blob:null/f8b19ea0-aa3a-48af-81ea-9db08914a21d" alt="YA_YTALLOAYALA_AYALA7.png"><img src="blob:null/c8d63517-f9f4-46d4-b468-00220ef8ff12" alt="YA_YTALLOAYALA_AYALAAAAAAAAAAAAAAAAAAAAAA.jpg"><img src="blob:null/70435c55-d75b-41a7-97bf-5cbbddc16388" alt="YA_YTALLOAYALA_AYALAs.png"><img src="blob:null/261e6010-30b2-4bfb-bd5a-90e365b0e396" alt="YA_YTALLOAYALA_AZUL.png"><img src="blob:null/26623b28-6d63-4b8e-ae05-173419b6dc4e" alt="YA_YTALLOAYALA_BRILHA.png"><img src="blob:null/bcfb4c15-3851-4fa0-bf1b-e29a354b2068" alt="YA_YTALLOAYALA_NEON.png"><img src="blob:null/f9c18328-8eea-4b5d-a107-b8bfb112cf1e" alt="YA_YTALLOAYALA2.png"><img src="blob:null/0aaf61a9-5e94-43f4-a7f4-02903f3871fd" alt="YA_YTALLOAYALA3.png"><img src="blob:null/41b4ff1c-79e5-44b9-9dd8-0f4cdbf2026a" alt="YA_YTALLOAYALA4.png"><img src="blob:null/69a65df4-8813-4323-90fb-d37ec064c92f" alt="YA-INTELIGENCIA-ARTIFICIAL.jpg"><video src="blob:null/e9323a13-5274-4022-beb7-220fde790493" controls=""></video><video src="blob:null/0230e658-3392-4b4c-86a1-6fb8517c9704" controls=""></video><video src="blob:null/c9d17a1a-0d83-4fe6-92f0-429e47b6f423" controls=""></video><video src="blob:null/2a75061c-63de-4956-8b7c-59f740a075cd" controls=""></video><video src="blob:null/3aee9a6f-c91b-4a8d-ad25-42e9e357da8d" controls=""></video><video src="blob:null/459173a7-8321-4b21-affd-9b2281c7e564" controls=""></video><video src="blob:null/551a012f-073f-4a0b-bd7f-2de0e3d30052" controls=""></video><video src="blob:null/41ba1eee-aa24-4a68-bff7-5581a39a0127" controls=""></video><video src="blob:null/b6f33377-6edb-463c-a1ca-9eb046aad3d4" controls=""></video><video src="blob:null/2169a5f1-3530-408d-83da-b9a05021e45e" controls=""></video><video src="blob:null/4afdb68e-da77-45b6-b1f2-37b452ddb4f0" controls=""></video></div>
+
+  <div id="webview">
+    <h2>Visualizador Web</h2>
+    <div id="iframeWeb"><p>?? Comando "ya" executado com sucesso.</p></div>
+  </div>
+
+  <script>
+    function executar() {
+      const comando = document.getElementById("comando").value.toLowerCase();
+      const saida = document.getElementById("saida");
+      const iframe = document.getElementById("iframeWeb");
+      saida.innerHTML = "";
+      iframe.innerHTML = "";
+
+      // QR Code
+      QRCode.toCanvas(comando, { errorCorrectionLevel: 'H' }, (err, canvas) => {
+        if (!err) saida.appendChild(canvas);
+      });
+
+      // Resultado textual
+      if (comando.includes("pesquisar")) {
+        const termo = comando.replace("pesquisar", "").trim();
+        iframe.innerHTML = `<p>?? Pesquisa por "${termo}" pronta. Clique em Publicar para ver no Google/YouTube.</p>`;
+      } else {
+        iframe.innerHTML = `<p>?? Comando "${comando}" executado com sucesso.</p>`;
+      }
+    }
+
+    function publicar() {
+      const comando = document.getElementById("comando").value;
+      const google = "https://www.google.com/search?q=" + encodeURIComponent(comando);
+      const youtube = "https://www.youtube.com/results?search_query=" + encodeURIComponent(comando);
+      const facebook = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://meusite.com/superagente?cmd=" + comando);
+
+      // Mostra diretamente no Visualizador Web
+      document.getElementById("iframeWeb").innerHTML = `
+        <p>?? Publicado:</p>
+        <iframe src="${google}"></iframe>
+        <iframe src="${youtube}"></iframe>
+        <p><a href="${facebook}" target="_blank">Compartilhar no Facebook</a></p>
+      `;
+    }
+
+    function salvar() {
+      const conteudo = document.documentElement.outerHTML;
+      const blob = new Blob([conteudo], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "superagente.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function carregarImagem(event) {
+      const arquivo = event.target.files[0];
+      const url = URL.createObjectURL(arquivo);
+      document.getElementById("saida").innerHTML += `<img src="${url}" alt="${arquivo.name}">`;
+    }
+
+    function carregarArquivo(event) {
+      const arquivo = event.target.files[0];
+      const url = URL.createObjectURL(arquivo);
+      document.getElementById("saida").innerHTML += `<p>?? ${arquivo.name}</p><a href="${url}" download="${arquivo.name}">?? Baixar Arquivo</a>`;
+    }
+
+    function carregarVideo(event) {
+      const arquivo = event.target.files[0];
+      const url = URL.createObjectURL(arquivo);
+      document.getElementById("saida").innerHTML += `<video src="${url}" controls></video>`;
+    }
+  </script>
+
+
+</body></html>
